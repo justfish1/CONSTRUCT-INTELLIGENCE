@@ -4,7 +4,7 @@ All monetary values must be supplied in one currency per project. This module
 never aggregates currencies or presents a budget proxy as a forecast.
 """
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Iterable
 
@@ -158,6 +158,8 @@ def weighted_progress(items: Iterable[Milestone], as_of: str) -> dict:
         if actual:
             if actual <= cutoff:
                 completed_weight += m.planned_weight
+            # A completion after plan remains completed, but is also recorded
+            # as late in the detail rather than treated as invalid.
         elif planned < cutoff:
             overdue_weight += m.planned_weight
     return {

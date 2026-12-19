@@ -22,6 +22,7 @@ class CSVTests(unittest.TestCase):
     def test_csv_quoting(self):
         csv=export_cost_csv([{'project_id':'P,1','currency':'EGP','approved_budget':'1','actual_cost':'0','committed_cost':'0'}])
         self.assertIn('"P,1"',csv)
+
     def test_duplicate_headers_rejected(self):
         with self.assertRaises(ValueError): import_cost_csv('project_id,currency,approved_budget,actual_cost,actual_cost\nP,EGP,10,1,2')
     def test_column_count_mismatch_rejected(self):

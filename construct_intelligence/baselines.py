@@ -21,6 +21,7 @@ class BaselineStore:
             columns = {r[1] for r in db.execute("PRAGMA table_info(baseline_revisions)")}
             if "organization_id" not in columns:
                 db.execute("ALTER TABLE baseline_revisions ADD COLUMN organization_id TEXT")
+            # Enforce append-only history at the database layer, not just in the API.
             db.execute("""CREATE TRIGGER IF NOT EXISTS baseline_no_update
                 BEFORE UPDATE ON baseline_revisions BEGIN
                 SELECT RAISE(ABORT, 'baseline revisions are immutable'); END""")

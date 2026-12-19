@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "construct-intelligence-core"
+version = "0.13.0"
+description = "Construction portfolio dashboard, cost, schedule, controlled CSV import, portfolio schedule analytics, MFA, session management and baseline intelligence core"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=42,<47"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1"]
+test = ["httpx>=0.27,<1"]
+
+[tool.setuptools.packages.find]
+include = ["construct_intelligence*"]

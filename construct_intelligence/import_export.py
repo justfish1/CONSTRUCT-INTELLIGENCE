@@ -54,6 +54,7 @@ def import_cost_csv(text: str, mapping: dict[str, str] | None = None) -> list[di
 
 def _safe_cell(value) -> str:
     s = str(value)
+    # Excel/LibreOffice formula injection mitigation, including leading whitespace.
     probe = s.lstrip(" \t\r\n\ufeff")
     if probe.startswith(("=", "+", "-", "@")):
         return "'" + s

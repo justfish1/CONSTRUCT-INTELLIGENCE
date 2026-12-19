@@ -81,14 +81,14 @@
 - Added ten one-time recovery codes per enrollment; only SHA-256 hashes are stored and each code is consumed once.
 - Added user-wide MFA verification throttling across newly issued challenges and TOTP time-step replay prevention.
 - Added schema migrations v8-v10, including recovery-code/challenge storage, MFA throttles and last accepted TOTP step.
-- Added bilingual dashboard MFA enrollment and login challenge flows.
+- Added bilingual dashboard enrollment and MFA login challenge flows.
 - Added API/store tests for enrollment, challenge completion, recovery-code one-time use, replay prevention, cross-challenge throttling and legacy schema upgrades.
 
 
 ## 0.11.0-rebuild — session management and password change
 
 - Added migration 11 with opaque session IDs and backfill for legacy sessions.
-- Added per-user active-session listing and revocation of a user's other active sessions.
+- Added per-user active-session listing and revocation of selected other sessions.
 - Added current-password-verified password changes and automatic revocation of other sessions.
 - Added regression tests for session isolation, revocation boundaries and schema upgrade.
 - Email password reset remains deferred pending verified email delivery configuration.
